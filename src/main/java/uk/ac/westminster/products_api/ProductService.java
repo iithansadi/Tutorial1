@@ -4,11 +4,11 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class ProductService {
-    private List<Product> products = new ArrayList<>();
+
+    private final List<Product> products = new ArrayList<>();
     private Long nextId = 1L;
 
     public ProductService() {
@@ -39,13 +39,15 @@ public class ProductService {
         return product;
     }
 
-    public Optional<Product> getProductById(Long id) {
+    public Product getProductById(Long id) {
         return products.stream()
                 .filter(product -> product.getId().equals(id))
-                .findFirst();
+                .findFirst()
+                .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
     public void deleteProduct(Long id) {
+        getProductById(id);
         products.removeIf(product -> product.getId().equals(id));
     }
 
@@ -58,8 +60,8 @@ public class ProductService {
     public List<String> getAllSummaries() {
         List<String> summaries = new ArrayList<>();
 
-        for (Product p : products) {
-            summaries.add(p.getSummary());
+        for (Product product : products) {
+            summaries.add(product.getSummary());
         }
 
         return summaries;
