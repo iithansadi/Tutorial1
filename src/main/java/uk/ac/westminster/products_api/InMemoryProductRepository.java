@@ -1,5 +1,4 @@
-package uk.ac.westminster.products_api.repository;
-
+package uk.ac.westminster.products_api;
 import org.springframework.stereotype.Repository;
 import uk.ac.westminster.products_api.DigitalProduct;
 import uk.ac.westminster.products_api.PhysicalProduct;
@@ -12,7 +11,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @Repository
-public class InMemoryProductRepository implements ProductRepository {
+public class InMemoryProductRepository implements uk.ac.westminster.products_api.repository.ProductRepository {
 
     private final Map<Long, Product> store = new LinkedHashMap<>();
     private Long nextId = 1L;

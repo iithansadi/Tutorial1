@@ -1,4 +1,4 @@
-package uk.ac.westminster.products_api.repository;
+package uk.ac.westminster.products_api;
 
 import uk.ac.westminster.products_api.Product;
 
