@@ -11,8 +11,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @Repository
-public class InMemoryProductRepository implements uk.ac.westminster.products_api.repository.ProductRepository {
-
+public class InMemoryProductRepository implements ProductRepository {
     private final Map<Long, Product> store = new LinkedHashMap<>();
     private Long nextId = 1L;
 
