@@ -63,4 +63,77 @@ class ProductServiceTest {
                 () -> service.getProductById(99L)
         );
     }
+    @Test
+    void shouldSaveNewProduct() {
+        Product notes = new DigitalProduct(
+                null, "Course notes", 4.99, "/dl/2", 1.1
+        );
+
+        when(repository.save(notes)).thenReturn(notes);
+
+        Product result = service.addProduct(notes);
+
+        verify(repository).save(notes);
+        assertSame(notes, result);
+        assertEquals("Course notes", result.getName());
+    }
+
+    @Test
+    void shouldDeleteProductWhenFound() {
+        when(repository.findById(1L))
+                .thenReturn(Optional.of(ebook));
+
+        service.deleteProduct(1L);
+
+        verify(repository).delete(1L);
+    }
+
+    @Test
+    void shouldNotDeleteWhenProductMissing() {
+        when(repository.findById(99L))
+                .thenReturn(Optional.empty());
+
+        assertThrows(
+                ProductNotFoundException.class,
+                () -> service.deleteProduct(99L)
+        );
+
+        verify(repository, never()).delete(any());
+    }
+
+    @Test
+    void shouldFindProductsByName() {
+        when(repository.findAll())
+                .thenReturn(List.of(ebook, monitor));
+
+        List<Product> result = service.findByName("book");
+
+        assertEquals(List.of(ebook), result);
+    }
+
+    @Test
+    void shouldReturnEmptyWhenNameDoesNotMatch() {
+        when(repository.findAll())
+                .thenReturn(List.of(ebook, monitor));
+
+        List<Product> result = service.findByName("missing");
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    void shouldReturnSummariesForBothProductTypes() {
+        when(repository.findAll())
+                .thenReturn(List.of(ebook, monitor));
+
+        List<String> result = service.getAllSummaries();
+
+        assertEquals(
+                List.of(
+                        "Digital: E-book | Download: /dl/1",
+                        "Physical: Monitor | Weight: 5.4 kg"
+                ),
+                result
+        );
+    }
 }
